@@ -97,6 +97,8 @@ set(DFLOWFM_STACK_SIZE_BYTES 20000000 CACHE STRING "DFlowFM stack size in bytes"
 
 if(${CMAKE_Fortran_COMPILER_ID} MATCHES "GNU")
     include(compiler_options/gnu.cmake)
+elseif(${CMAKE_Fortran_COMPILER_ID} MATCHES "LLVMFlang")
+    include(compiler_options/flang.cmake)
 elseif(${CMAKE_Fortran_COMPILER_ID} MATCHES "Intel")
     include(compiler_options/intel.cmake)
 else()
