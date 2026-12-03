@@ -62,7 +62,9 @@ if (UNIX)
                         ${wave_version_path})
 
     # Define preprocessor definitions
-    target_compile_definitions(${library_name} PRIVATE "HAVE_MPI")
+    if (NOT D3D_SERIAL)
+        target_compile_definitions(${library_name} PRIVATE "HAVE_MPI")
+    endif()
 
 endif(UNIX)
 

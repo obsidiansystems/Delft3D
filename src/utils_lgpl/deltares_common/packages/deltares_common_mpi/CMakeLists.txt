@@ -5,7 +5,9 @@ set(library_name deltares_common_mpi)
 create_target(${library_name} ${CMAKE_CURRENT_SOURCE_DIR} src_dir src)
 
 # Set preprocessor definitions
-target_compile_definitions(${library_name} PRIVATE HAVE_MPI)
+if (NOT D3D_SERIAL)
+    target_compile_definitions(${library_name} PRIVATE HAVE_MPI)
+endif()
 
 # Set additional compilation properties
 set_source_files_properties(src/dfbroadc.f90
