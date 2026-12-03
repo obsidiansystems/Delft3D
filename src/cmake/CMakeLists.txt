@@ -41,9 +41,10 @@ set(checkout_root ${checkout_src_root}/..)
 # (e.g. profile changes aren't taken into account), but it is a good basic safety net.
 set(conan_lock_source "${checkout_root}/conan.lock")
 set(conan_file_source "${checkout_root}/conanfile.py")
+option(D3D_WITHOUT_CONAN "Dependencies come from elsewhere (CMAKE_PREFIX_PATH), not conan install" OFF)
 set(conan_stamp "${CMAKE_BINARY_DIR}/conan/generators/conan.stamp")
-if("${conan_lock_source}" IS_NEWER_THAN "${conan_stamp}" OR
-   "${conan_file_source}" IS_NEWER_THAN "${conan_stamp}")
+if(NOT D3D_WITHOUT_CONAN AND ("${conan_lock_source}" IS_NEWER_THAN "${conan_stamp}" OR
+   "${conan_file_source}" IS_NEWER_THAN "${conan_stamp}"))
     message(FATAL_ERROR
         "The conan configuration has been updated since the last conan install. "
         "Please do a clean build using build.py to ensure dependencies are up to date."
