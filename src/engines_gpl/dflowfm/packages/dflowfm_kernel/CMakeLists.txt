@@ -168,8 +168,10 @@ target_link_libraries(${library_name} PRIVATE
                       waq_utils_c
                       waq_utils_f
                       spherepack
-                      PETSc::PETSc
 )
+if (NOT D3D_SERIAL)
+    target_link_libraries(${library_name} PRIVATE PETSc::PETSc)
+endif()
 
 if (UNIX)
     target_link_libraries(${library_name} PRIVATE
@@ -271,7 +273,11 @@ if (WIN32)
 endif(WIN32)
 
 if (UNIX)
-    target_compile_definitions(${library_name} PUBLIC "HAVE_METIS;HAVE_MPI;HAVE_PETSC")
+    if (D3D_SERIAL)
+        target_compile_definitions(${library_name} PUBLIC "HAVE_METIS")
+    else()
+        target_compile_definitions(${library_name} PUBLIC "HAVE_METIS;HAVE_MPI;HAVE_PETSC")
+    endif()
     find_package(OpenMP COMPONENTS Fortran)
     if(OpenMP_Fortran_FOUND)
          target_link_libraries(${library_name} PRIVATE ${OpenMP_Fortran_LIBRARIES})

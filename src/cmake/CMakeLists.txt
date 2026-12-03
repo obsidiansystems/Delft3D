@@ -62,7 +62,11 @@ find_package(expat CONFIG REQUIRED)
 find_package(TIFF CONFIG REQUIRED)
 find_package(PROJ CONFIG REQUIRED)
 find_package(GDAL CONFIG REQUIRED)
-find_package(PETSc CONFIG REQUIRED)
+# D3D_SERIAL: no MPI or PETSc, for builds outside upstream's Conan setup
+option(D3D_SERIAL "Build without MPI and PETSc" OFF)
+if (NOT D3D_SERIAL)
+    find_package(PETSc CONFIG REQUIRED)
+endif()
 # triangle: the copy vendored here, as upstream's Conan recipe builds it, rather than a package
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../third_party_open/triangle ${CMAKE_BINARY_DIR}/triangle)
 add_library(triangle::triangle ALIAS triangle)
@@ -148,7 +152,9 @@ if (WIN32)
 
     list(POP_BACK CMAKE_MESSAGE_INDENT)
 
-    add_definitions(-DHAVE_MPI=1)
+    if (NOT D3D_SERIAL)
+        add_definitions(-DHAVE_MPI=1)
+    endif()
 
     list(POP_BACK CMAKE_MESSAGE_INDENT)
 endif()
@@ -159,8 +165,10 @@ if (UNIX)
     find_package(PkgConfig REQUIRED)
 
     #MPI
-    find_package(MPI REQUIRED)
-    add_definitions(-DHAVE_MPI)
+    if (NOT D3D_SERIAL)
+        find_package(MPI REQUIRED)
+        add_definitions(-DHAVE_MPI)
+    endif()
     set(mpi_module_path ${mpi_include_path})
 endif(UNIX)
 
