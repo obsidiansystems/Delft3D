@@ -10,7 +10,11 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/configurations/components/dwaves_configurati
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/configurations/components/drr_configuration.cmake)
 
-include(${CMAKE_CURRENT_SOURCE_DIR}/configurations/components/fbc_configuration.cmake)
+# FBC needs Xerces-C and a prebuilt xsd code generator
+option(D3D_WITHOUT_FBC "Build the suite without the FBC component" OFF)
+if (NOT D3D_WITHOUT_FBC)
+    include(${CMAKE_CURRENT_SOURCE_DIR}/configurations/components/fbc_configuration.cmake)
+endif()
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/configurations/components/dsle_configuration.cmake)
 
