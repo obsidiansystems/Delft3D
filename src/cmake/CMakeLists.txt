@@ -71,7 +71,8 @@ endif()
 # triangle: the copy vendored here, as upstream's Conan recipe builds it, rather than a package
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../third_party_open/triangle ${CMAKE_BINARY_DIR}/triangle)
 add_library(triangle::triangle ALIAS triangle)
-find_package(Boost CONFIG REQUIRED)
+# the components used, as Boost's own CMake config defines only those asked for (Conan's, all)
+find_package(Boost CONFIG REQUIRED COMPONENTS date_time filesystem program_options)
 find_package(precice CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 
