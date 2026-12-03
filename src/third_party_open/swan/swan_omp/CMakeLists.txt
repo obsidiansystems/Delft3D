@@ -42,7 +42,7 @@ if (WIN32)
     # Set linker options
     message(STATUS "Setting target_link_options in windows")
     target_link_options(${executable_name} PRIVATE ${nologo_flag})
-    set_target_properties(${executable_name} PROPERTIES COMPILE_FLAGS ${openmp_flag})
+    set_target_properties(${executable_name} PROPERTIES COMPILE_FLAGS "${openmp_flag}")
 endif(WIN32)
 
 if(UNIX)

@@ -31,7 +31,7 @@ endif(UNIX)
 
 
 if(WIN32)
-    set_target_properties(${executable_name} PROPERTIES COMPILE_FLAGS ${openmp_flag})
+    set_target_properties(${executable_name} PROPERTIES COMPILE_FLAGS "${openmp_flag}")
 endif(WIN32)
 
 
