@@ -185,7 +185,8 @@ if(WIN32)
     set(FPP_OPTIONS /E)
     set(FPP_SWITCH /)
 else()
-    set(FPP_OPTIONS -E)
+    # as C: clang takes .fpp for Fortran and hands it to `gcc`, which may be a wrapper around clang
+    set(FPP_OPTIONS -E -x c)
     set(FPP_SWITCH -)
 endif()
 
