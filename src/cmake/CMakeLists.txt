@@ -63,10 +63,15 @@ find_package(expat CONFIG REQUIRED)
 find_package(TIFF CONFIG REQUIRED)
 find_package(PROJ CONFIG REQUIRED)
 find_package(GDAL CONFIG REQUIRED)
-# D3D_SERIAL: no MPI or PETSc, for builds outside upstream's Conan setup
-option(D3D_SERIAL "Build without MPI and PETSc" OFF)
-if (NOT D3D_SERIAL)
-    find_package(PETSc CONFIG REQUIRED)
+# D3D_SERIAL: no MPI, for builds outside upstream's Conan setup. PETSc then has to be a
+# serial one (its MPIUNI stand-in)
+option(D3D_SERIAL "Build without MPI" OFF)
+# PETSc ships no CMake package config of its own (upstream's comes from Conan): petsc.pc otherwise
+find_package(PETSc CONFIG QUIET)
+if (NOT PETSc_FOUND)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(PETSc REQUIRED IMPORTED_TARGET GLOBAL petsc)
+    add_library(PETSc::PETSc ALIAS PkgConfig::PETSc)
 endif()
 # triangle: the copy vendored here, as upstream's Conan recipe builds it, rather than a package
 add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../third_party_open/triangle ${CMAKE_BINARY_DIR}/triangle)

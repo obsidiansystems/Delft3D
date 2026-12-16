@@ -168,10 +168,8 @@ target_link_libraries(${library_name} PRIVATE
                       waq_utils_c
                       waq_utils_f
                       spherepack
+    PETSc::PETSc
 )
-if (NOT D3D_SERIAL)
-    target_link_libraries(${library_name} PRIVATE PETSc::PETSc)
-endif()
 
 if (UNIX)
     target_link_libraries(${library_name} PRIVATE
@@ -274,7 +272,7 @@ endif(WIN32)
 
 if (UNIX)
     if (D3D_SERIAL)
-        target_compile_definitions(${library_name} PUBLIC "HAVE_METIS")
+        target_compile_definitions(${library_name} PUBLIC "HAVE_METIS;HAVE_PETSC")
     else()
         target_compile_definitions(${library_name} PUBLIC "HAVE_METIS;HAVE_MPI;HAVE_PETSC")
     endif()
