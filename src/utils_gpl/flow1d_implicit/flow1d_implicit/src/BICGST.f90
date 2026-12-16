@@ -197,7 +197,8 @@ SUBROUTINE BICGST( N, B, X, WORK, LDW, ITER, RESID, MATVC1,&
 !     .. Parameters ..
    DOUBLE PRECISION   ZERO, ONE
    PARAMETER        ( ZERO = 0.0D+0, ONE = 1.0D+0 )
-   PARAMETER          BREAKTOL=1.0D-32
+   DOUBLE PRECISION   BREAKTOL
+   PARAMETER        ( BREAKTOL=1.0D-32 )
 !     ..
 !     .. Local Scalars ..
    INTEGER            R, RTLD, P, PHAT, V, S, SHAT, T, MAXIT
