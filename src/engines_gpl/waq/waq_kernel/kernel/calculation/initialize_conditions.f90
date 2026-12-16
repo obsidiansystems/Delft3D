@@ -92,6 +92,7 @@ contains
         LOGICAL ::    initial_mass
         LOGICAL ::    calculate_mass
         integer(kind = int_wp) :: ithandl = 0
+        integer(kind = int_wp) :: cell_i, i1 ! loop counters, implicitly REAL and integer before
 
         if (timon) call timstrt ("initialize_all_conditions", ithandl)
 
